@@ -1,0 +1,18 @@
+[package]
+name = "walk-bench-candidate"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[[bin]]
+name = "walk-bench-candidate"
+path = "../src/main.rs"
+
+[dependencies]
+tinystore = { path = "../../walk-candidate/crates/tinystore", default-features = false, features = ["metrics", "records"] }
+serde_json = "1"
+
+[profile.release]
+debug = 1

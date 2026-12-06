@@ -39,3 +39,7 @@ go.work.sum
 /dashbin/pack-probe/data/
 /dashbin/chart-probe/node_modules/
 /dashbin/chart-probe/dist/
+# worktrees of tinystore/source a bench builds against
+/tinystore/walk-base/
+/tinystore/walk-before/
+/tinystore/walk-candidate/
