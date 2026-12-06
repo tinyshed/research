@@ -768,10 +768,46 @@ sources and folds as code, with records their first user.
   the damage; a row no read has met, whole inside the range, is counted
   from its row and its damage is not found by the count. REC-24 says so.
 
-Left of phase 3: a count or an aggregate with a name or a level, which the
-names' and levels' columns answer; `by` a name, a level or a field, `stats`
-and `distinct`, `top`, `largest` and `sessions` on columns; head rows,
-which are parsed whole; the round in a container; the guides.
+**6 December, the rest of phase 3's counts**, tinystore's `1c83059c` and
+`07a3c68d`:
+
+- **Events built of the asked parts alone** (`1c83059c`): a count, a top or
+  an aggregate says the keys it reads, and a block expands those columns
+  and no others. It is the old walk with less decoded, so its answers are
+  the old code's: two to three times.
+- **No event built** (`07a3c68d`), where a block's columns decide what the
+  read keeps, a range, names, a level, a trace: a fold reads of each block
+  the columns of the keys asked, each different value once, and an event is
+  its place among them. A condition on a field or a text still walks
+  events. Segments without the names asked are passed over.
+- On the store #123 came from, before and after built side by side in one
+  sitting, the median of five after one, Windows 11, Ryzen 7 7700, rustc
+  1.99.0, one run, the machine not idle:
+
+  | Call                                         | At `1f04a948` | Asked parts | Columns |
+  |----------------------------------------------|--------------:|------------:|--------:|
+  | `api`, 437,000 lines: aggregate by `level`   | 790 ms        | 244 ms      | 76 ms   |
+  | by `status` every hour                       | 778 ms        | 379 ms      | 110 ms  |
+  | by `path`, 6612 values                       | 870 ms        | 481 ms      | 200 ms  |
+  | `stats` of `ms` by `method`                  | 808 ms        | 394 ms      | 150 ms  |
+  | `top` of `path`                              | 789 ms        | 422 ms      | 195 ms  |
+  | `activity`, 40,000 events: aggregate by name | 108 ms        | 36 ms       | 10 ms   |
+  | days in a zone, `distinct` users             | 110 ms        | 44 ms       | 17 ms   |
+
+- REC-26: whichever parts a count reads, it answers as one that read its
+  events whole. One test holds nine reads, each with a count, ten tops and
+  seven aggregates, to the same call reading whole events, over shapes kept
+  whole, a key written twice, contexts, messages, holes and what waits;
+  proved by breaking the context's turn and the last value of a key.
+- The states are not yet joined as the book has them: the fold decodes a
+  block and shows its events to the call one by one, where a state a block
+  would be its rows and their sums. By `level` that leaves about 170 ns an
+  event, most of it the call's own map.
+- TinyStore's skill `slow-read` holds what these steps taught.
+
+Left of phase 3: `largest` and `sessions`, which still build events; head
+rows, which are parsed whole; a block's rows as a state, joined; the round
+in a container; the guides.
 
 ## Decided
 
