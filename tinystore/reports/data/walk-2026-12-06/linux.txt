@@ -1,0 +1,120 @@
+rustc 1.99.1 (58cf8f9c3 2026-10-13)
+6.18.33.2-microsoft-standard-WSL2
+16
+wrote 438000 lines in 1.9 s
+wrote 6971904 samples in 8.7 s
+== base, pass 1, 18:33:58 UTC
+lines: count                                       395.02     412.85 ms   9 runs    1 pages  438000 lines
+lines: count, warn and worse                        27.54      29.24 ms   9 runs    1 pages  24054 lines
+lines: aggregate by the hour                       448.48     474.66 ms   9 runs    1 pages  720 rows of 438000 lines
+lines: aggregate by level                          471.62     481.24 ms   9 runs    1 pages  3 rows of 438000 lines
+lines: aggregate by status, by the hour            454.46     470.86 ms   9 runs    1 pages  6480 rows of 438000 lines
+lines: aggregate by path                           544.57     552.76 ms   9 runs    1 pages  5896 rows of 438000 lines
+lines: aggregate of ms by method                   450.82     456.87 ms   9 runs    1 pages  5 rows of 438000 lines
+lines: top path                                    500.13     510.49 ms   9 runs    1 pages  10 values, the first of 1088 lines
+lines: a day by the second, filled                   0.01       0.01 ms   9 runs  ERROR past the 10000 rows an aggregate gives: ask a shorter range or a wider every: limit
+counters: 17 days, one group, limit 1000         10123.53   10148.81 ms   3 runs  343 pages  1 groups, 408 buckets, 17426336252819 in all
+counters: 17 days by category, limit 1000          224.67     228.86 ms   9 runs    8 pages  8 groups, 3264 buckets, 17426336252819 in all
+counters: 17 days by domain and node, limit 1000    1435.29    1471.24 ms   9 runs  519 pages  1272 groups, 518976 buckets, 17426336252819 in all
+counters: 17 days, one group, no limit               0.32       0.34 ms   9 runs  ERROR metrics: a query past 1000 series: ask for less, a shorter range, a wider `every`, fewer s
+counters: 17 days by category, no limit              0.31       0.32 ms   9 runs  ERROR metrics: a query past 1000 series: ask for less, a shorter range, a wider `every`, fewer s
+counters: 17 days by domain and node, no limit       0.31       0.33 ms   9 runs  ERROR metrics: a query past 1000 series: ask for less, a shorter range, a wider `every`, fewer s
+counters: a day of one node, by category             7.86       7.98 ms   9 runs    1 pages  8 groups, 192 buckets, 414526386092 in all
+counters: a day of one node, its samples counted       7.89       8.00 ms   9 runs    1 pages  8 groups, 192 buckets, 165888 in all
+counters: an hour of one node, by category           3.58       3.76 ms   9 runs    1 pages  8 groups, 8 buckets, 17347484011 in all
+counters: 17 days of one node, limit 1000         3582.73    3611.76 ms   5 runs  271 pages  1 groups, 408 buckets, 7045082220850 in all
+ingest: one series' 90,000 samples, one call        22.12      23.09 ms   9 runs  ERROR /perf/walk-bench/stores/base/ingest-10/metrics.db: metrics temperature{host="host0"}: 9000
+ingest: six series' 98,000 samples, one call        29.69      30.22 ms   9 runs    1 pages  97998 samples
+== candidate, pass 1, 18:35:53 UTC
+lines: count                                         0.13       0.13 ms   9 runs    1 pages  438000 lines
+lines: count, warn and worse                        13.63      13.86 ms   9 runs    1 pages  24054 lines
+lines: aggregate by the hour                         8.29       8.61 ms   9 runs    1 pages  720 rows of 438000 lines
+lines: aggregate by level                           54.21      57.35 ms   9 runs    1 pages  3 rows of 438000 lines
+lines: aggregate by status, by the hour             84.48      87.78 ms   9 runs    1 pages  6480 rows of 438000 lines
+lines: aggregate by path                           211.08     216.84 ms   9 runs    1 pages  5896 rows of 438000 lines
+lines: aggregate of ms by method                   165.76     171.55 ms   9 runs    1 pages  5 rows of 438000 lines
+lines: top path                                    197.58     205.27 ms   9 runs    1 pages  10 values, the first of 1088 lines
+lines: a day by the second, filled                  52.98      60.50 ms   9 runs    1 pages  86401 rows of 14600 lines
+counters: 17 days, one group, limit 1000           169.93     174.05 ms   9 runs    1 pages  1 groups, 408 buckets, 17426336252819 in all
+counters: 17 days by category, limit 1000          204.92     209.17 ms   9 runs    4 pages  8 groups, 3264 buckets, 17426336252819 in all
+counters: 17 days by domain and node, limit 1000    1398.58    1420.86 ms   9 runs  519 pages  1272 groups, 518976 buckets, 17426336252819 in all
+counters: 17 days, one group, no limit             168.34     173.87 ms   9 runs    1 pages  1 groups, 408 buckets, 17426336252819 in all
+counters: 17 days by category, no limit            185.65     199.23 ms   9 runs    1 pages  8 groups, 3264 buckets, 17426336252819 in all
+counters: 17 days by domain and node, no limit     276.59     281.31 ms   9 runs    1 pages  1272 groups, 518976 buckets, 17426336252819 in all
+counters: a day of one node, by category             8.20       8.83 ms   9 runs    1 pages  8 groups, 192 buckets, 414526386092 in all
+counters: a day of one node, its samples counted       8.13       8.70 ms   9 runs    1 pages  8 groups, 192 buckets, 165888 in all
+counters: an hour of one node, by category           3.74       3.86 ms   9 runs    1 pages  8 groups, 8 buckets, 17347484011 in all
+counters: 17 days of one node, limit 1000           68.66      72.50 ms   9 runs    1 pages  1 groups, 408 buckets, 7045082220850 in all
+ingest: one series' 90,000 samples, one call        52.92      53.58 ms   9 runs    1 pages  90000 samples
+ingest: six series' 98,000 samples, one call        29.48      30.17 ms   9 runs    1 pages  97998 samples
+== base, pass 2, 18:36:27 UTC
+lines: count                                       396.22     405.46 ms   9 runs    1 pages  438000 lines
+lines: count, warn and worse                        32.45      33.91 ms   9 runs    1 pages  24054 lines
+lines: aggregate by the hour                       440.43     453.16 ms   9 runs    1 pages  720 rows of 438000 lines
+lines: aggregate by level                          454.72     471.73 ms   9 runs    1 pages  3 rows of 438000 lines
+lines: aggregate by status, by the hour            455.34     466.57 ms   9 runs    1 pages  6480 rows of 438000 lines
+lines: aggregate by path                           550.01     556.63 ms   9 runs    1 pages  5896 rows of 438000 lines
+lines: aggregate of ms by method                   454.09     460.39 ms   9 runs    1 pages  5 rows of 438000 lines
+lines: top path                                    496.59     503.23 ms   9 runs    1 pages  10 values, the first of 1088 lines
+lines: a day by the second, filled                   0.01       0.01 ms   9 runs  ERROR past the 10000 rows an aggregate gives: ask a shorter range or a wider every: limit
+counters: 17 days, one group, limit 1000         10110.73   10114.98 ms   3 runs  343 pages  1 groups, 408 buckets, 17426336252819 in all
+counters: 17 days by category, limit 1000          219.84     232.07 ms   9 runs    8 pages  8 groups, 3264 buckets, 17426336252819 in all
+counters: 17 days by domain and node, limit 1000    1407.24    1435.88 ms   9 runs  519 pages  1272 groups, 518976 buckets, 17426336252819 in all
+counters: 17 days, one group, no limit               0.32       0.35 ms   9 runs  ERROR metrics: a query past 1000 series: ask for less, a shorter range, a wider `every`, fewer s
+counters: 17 days by category, no limit              0.31       0.34 ms   9 runs  ERROR metrics: a query past 1000 series: ask for less, a shorter range, a wider `every`, fewer s
+counters: 17 days by domain and node, no limit       0.30       0.33 ms   9 runs  ERROR metrics: a query past 1000 series: ask for less, a shorter range, a wider `every`, fewer s
+counters: a day of one node, by category             7.58       7.94 ms   9 runs    1 pages  8 groups, 192 buckets, 414526386092 in all
+counters: a day of one node, its samples counted       7.60       7.72 ms   9 runs    1 pages  8 groups, 192 buckets, 165888 in all
+counters: an hour of one node, by category           3.49       3.83 ms   9 runs    1 pages  8 groups, 8 buckets, 17347484011 in all
+counters: 17 days of one node, limit 1000         3646.68    3688.18 ms   5 runs  271 pages  1 groups, 408 buckets, 7045082220850 in all
+ingest: one series' 90,000 samples, one call        22.02      22.65 ms   9 runs  ERROR /perf/walk-bench/stores/base/ingest-10/metrics.db: metrics temperature{host="host0"}: 9000
+ingest: six series' 98,000 samples, one call        29.69      30.16 ms   9 runs    1 pages  97998 samples
+== candidate, pass 2, 18:38:21 UTC
+lines: count                                         0.13       0.14 ms   9 runs    1 pages  438000 lines
+lines: count, warn and worse                        14.10      14.41 ms   9 runs    1 pages  24054 lines
+lines: aggregate by the hour                         8.17       8.78 ms   9 runs    1 pages  720 rows of 438000 lines
+lines: aggregate by level                           54.01      56.16 ms   9 runs    1 pages  3 rows of 438000 lines
+lines: aggregate by status, by the hour             85.31      88.01 ms   9 runs    1 pages  6480 rows of 438000 lines
+lines: aggregate by path                           206.69     209.78 ms   9 runs    1 pages  5896 rows of 438000 lines
+lines: aggregate of ms by method                   162.50     166.05 ms   9 runs    1 pages  5 rows of 438000 lines
+lines: top path                                    194.77     200.75 ms   9 runs    1 pages  10 values, the first of 1088 lines
+lines: a day by the second, filled                  53.75      63.81 ms   9 runs    1 pages  86401 rows of 14600 lines
+counters: 17 days, one group, limit 1000           176.34     178.75 ms   9 runs    1 pages  1 groups, 408 buckets, 17426336252819 in all
+counters: 17 days by category, limit 1000          204.16     207.47 ms   9 runs    4 pages  8 groups, 3264 buckets, 17426336252819 in all
+counters: 17 days by domain and node, limit 1000    1373.76    1388.52 ms   9 runs  519 pages  1272 groups, 518976 buckets, 17426336252819 in all
+counters: 17 days, one group, no limit             170.58     172.56 ms   9 runs    1 pages  1 groups, 408 buckets, 17426336252819 in all
+counters: 17 days by category, no limit            188.52     193.59 ms   9 runs    1 pages  8 groups, 3264 buckets, 17426336252819 in all
+counters: 17 days by domain and node, no limit     270.95     274.75 ms   9 runs    1 pages  1272 groups, 518976 buckets, 17426336252819 in all
+counters: a day of one node, by category             8.20       8.31 ms   9 runs    1 pages  8 groups, 192 buckets, 414526386092 in all
+counters: a day of one node, its samples counted       8.14       8.37 ms   9 runs    1 pages  8 groups, 192 buckets, 165888 in all
+counters: an hour of one node, by category           3.77       3.95 ms   9 runs    1 pages  8 groups, 8 buckets, 17347484011 in all
+counters: 17 days of one node, limit 1000           71.34      73.05 ms   9 runs    1 pages  1 groups, 408 buckets, 7045082220850 in all
+ingest: one series' 90,000 samples, one call        53.30      53.93 ms   9 runs    1 pages  90000 samples
+ingest: six series' 98,000 samples, one call        29.99      30.23 ms   9 runs    1 pages  97998 samples
+== base, one node, pass 1, 18:38:56 UTC
+counters: a day of one node, by category             7.73       8.44 ms  31 runs    1 pages  8 groups, 192 buckets, 414526386092 in all
+counters: an hour of one node, by category           3.43       3.55 ms  31 runs    1 pages  8 groups, 8 buckets, 17347484011 in all
+== before, one node, pass 1, 18:38:56 UTC
+counters: a day of one node, by category             9.07       9.34 ms  31 runs    1 pages  8 groups, 192 buckets, 414526386092 in all
+counters: an hour of one node, by category           3.67       3.76 ms  31 runs    1 pages  8 groups, 8 buckets, 17347484011 in all
+== candidate, one node, pass 1, 18:38:56 UTC
+counters: a day of one node, by category             8.14       8.70 ms  31 runs    1 pages  8 groups, 192 buckets, 414526386092 in all
+counters: an hour of one node, by category           3.70       3.88 ms  31 runs    1 pages  8 groups, 8 buckets, 17347484011 in all
+== base, one node, pass 2, 18:38:57 UTC
+counters: a day of one node, by category             7.46       7.79 ms  31 runs    1 pages  8 groups, 192 buckets, 414526386092 in all
+counters: an hour of one node, by category           3.46       3.62 ms  31 runs    1 pages  8 groups, 8 buckets, 17347484011 in all
+== before, one node, pass 2, 18:38:57 UTC
+counters: a day of one node, by category             9.34       9.80 ms  31 runs    1 pages  8 groups, 192 buckets, 414526386092 in all
+counters: an hour of one node, by category           3.69       3.83 ms  31 runs    1 pages  8 groups, 8 buckets, 17347484011 in all
+== candidate, one node, pass 2, 18:38:58 UTC
+counters: a day of one node, by category             8.11       8.48 ms  31 runs    1 pages  8 groups, 192 buckets, 414526386092 in all
+counters: an hour of one node, by category           3.65       3.72 ms  31 runs    1 pages  8 groups, 8 buckets, 17347484011 in all
+== base, one node, pass 3, 18:38:58 UTC
+counters: a day of one node, by category             7.55       8.20 ms  31 runs    1 pages  8 groups, 192 buckets, 414526386092 in all
+counters: an hour of one node, by category           3.44       3.55 ms  31 runs    1 pages  8 groups, 8 buckets, 17347484011 in all
+== before, one node, pass 3, 18:38:58 UTC
+counters: a day of one node, by category             9.15       9.50 ms  31 runs    1 pages  8 groups, 192 buckets, 414526386092 in all
+counters: an hour of one node, by category           3.65       3.83 ms  31 runs    1 pages  8 groups, 8 buckets, 17347484011 in all
+== candidate, one node, pass 3, 18:38:59 UTC
+counters: a day of one node, by category             8.27       8.56 ms  31 runs    1 pages  8 groups, 192 buckets, 414526386092 in all
+counters: an hour of one node, by category           3.65       3.77 ms  31 runs    1 pages  8 groups, 8 buckets, 17347484011 in all

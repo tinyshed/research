@@ -1113,3 +1113,12 @@ without building them: a day by the hour on noisy counters 16.88; 16.87 →
 15.58; 15.81 ms in the container. A metrics reader's page cache of 1 MiB is
 what most of taking a series from the file is left waiting on; 8 MiB or a map
 of the file gave about 7 % in the container and was not built.
+
+[The walk](reports/walk-2026-12-06.md), `d7cd9151` against the release
+0.13.1 on a store the bench writes, in the container, `first pass; second
+pass`: a count of 438,000 lines 412.85; 405.46 → 0.13; 0.14 ms, their
+aggregate by the hour 474.66; 453.16 → 8.61; 8.78, by path 552.76; 556.63 →
+216.84; 209.78. One group of 1,424 counters over 17 days by the hour, in
+pages of 1000 buckets, 10,148.81; 10,114.98 ms in 343 pages → 174.05; 178.75
+in one. A day of 576 series by the hour, one call on both, 8.1 → 8.6 ms, and
+10.1 → 11.6 on Windows: slower, and where is not found.
