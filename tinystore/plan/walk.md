@@ -809,6 +809,66 @@ Left of phase 3: `largest` and `sessions`, which still build events; head
 rows, which are parsed whole; a block's rows as a state, joined; the round
 in a container; the guides.
 
+**6 December, the first of phase 2**, tinystore's `3227a881` and `f4a25b2f`:
+metrics' `aggregate` on the walk, with `limit` and without.
+
+- **A fault of the walk itself, found on the way** (`3227a881`): `run`
+  reserved its room whole, 4 MiB, so a records count on a store given less
+  memory than that failed `limit`, since `1f97e590`. A snapshot's room is a
+  quarter of the store's memory at most now: the book's share of one call,
+  met by a bug before it was built on purpose.
+- **A series is a stretch**, not a block as this book drew it: a series is
+  of one snapshot, so that packing or a `replace` between two snapshots can
+  neither repeat a sample nor read as damage and suspend the series. What a
+  series' rows say of it is its state and its directories; a series whose
+  blocks all answer from their summaries, with no head in its window, is
+  answered with no sample read. One enormous series is held at once: the
+  place where a block as a stretch is still owed.
+- **`read` takes what was kept**: a stretch's bytes are copied given its
+  row's facts, a series' payloads a statement for many.
+- **Finding first**, as written: every series in one read, ordered by group,
+  a timer's spread a member at a time, held of the store's memory. A series
+  deleted between that read and its snapshot is passed over.
+- **A page is `limit` buckets but the last.** Groups that fit the page
+  whole, by the buckets their range has at most, are walked together. The
+  group that may not is walked alone, a stretch of the range at a time: one
+  bucket more than the page has left, then twice the stretch before. A
+  group is cut only where the walk met a bucket past the page. The share of
+  a budget, the buckets met by their times, the wide group in parts by id
+  and the page of one bucket are deleted, about 800 lines.
+- **Gone for an aggregate**: `series`, `bytes read`, `samples decoded`, of
+  any `op`, a percentile's too. **Kept**: `answer`, 100,000 buckets without
+  `limit`, until [Open](#open)'s first question is answered: with no
+  default memory nothing else bounds an answer.
+- On the store #126 came from, the same harness in one sitting before and
+  after, one run each, Windows 11, Ryzen 7 7700, rustc 1.99.0, `--release`,
+  `increase` every hour:
+
+  | Call                                      |            Before |           After |
+  |-------------------------------------------|------------------:|----------------:|
+  | one group, 7 days, `limit` 1000           |  7.2 s, 159 pages | 0.085 s, 1 page |
+  | one group, 17 days, `limit` 1000          | 16.0 s, 336 pages |  0.15 s, 1 page |
+  | by category, 17 days, `limit` 1000        |  7.2 s, 256 pages | 0.24 s, 5 pages |
+  | by domain and node, 17 days, `limit` 1000 |  0.33 s, 42 pages |      0.36 s, 41 |
+  | one group, 17 days, no `limit`            |   `limit`: series |          0.21 s |
+  | one node's 827 series, 7 days, no `limit` |           0.046 s |         0.048 s |
+
+  The same sums, groups and buckets in every row. #125's shape, a timer's
+  percentile over 1104 series in one call, answers as each group alone does.
+- **The oracle**: in the suites every aggregate without `limit` is answered
+  twice, by the walk and by the path of one snapshot within a query's
+  bounds, and compared bit for bit: 2362 tests hold it. **Cost as a test**:
+  what a page decodes is the same at 3 hours of a store and at 12, pages
+  are full, a page of one group reads each series once at 4 series and at
+  16; proved by making a page walk to the range's end.
+- MET-07, MET-17, MET-20 and MET-21 reworded. `explain` of an aggregate
+  stops at `answer` alone.
+
+Left of phase 2: `read`, `latest` and a comparison, still one snapshot within
+a query's bounds; `explain` from the walk's counters; the walk's room
+reserved only once a stretch is read; a round on kept stores; the guides'
+release page.
+
 ## Decided
 
 | Question                                                                              | Decided                                                                                           |
