@@ -864,10 +864,27 @@ metrics' `aggregate` on the walk, with `limit` and without.
 - MET-07, MET-17, MET-20 and MET-21 reworded. `explain` of an aggregate
   stops at `answer` alone.
 
-Left of phase 2: `read`, `latest` and a comparison, still one snapshot within
-a query's bounds; `explain` from the walk's counters; the walk's room
-reserved only once a stretch is read; a round on kept stores; the guides'
-release page.
+**6 December, the store's memory**, tinystore's `208396bd`, the owner's
+answer to the first of [Open](#open): a store holds 256 MiB unless its open
+says, and `memory` is an option of every SDK's open and of `store.Options`,
+where only Rust and `tinystore serve` had one.
+
+- An aggregate's answer is held of the store's memory while it is built, and
+  its 100,000 buckets are gone; a `fill` of more buckets a group than the
+  memory holds is refused before it reads.
+- **One reservation a walk**: a fold grows the walk's own, `join` taking
+  what it keeps as this book first drew it, and the walk holds what its
+  caller found beside its room. With two reservations a call that alone
+  passed the store's memory was refused as one to try again.
+- **A page goes to its samples by their rows.** A range that began long
+  before a group's first sample had each page read on, a stretch twice the
+  one before, until one held the whole group, and joined it all. A page now
+  asks its series' rows where their next samples begin and starts there; a
+  stretch still doubles, up to 32,768 buckets or twice the page. Capped at
+  twice the page alone, pages of many small groups took three times as
+  long, 0.36 s to 1.1 s on #126's store: measured, and undone.
+
+Left of phase 2, and everything after it: [walk-left.md](walk-left.md).
 
 ## Decided
 

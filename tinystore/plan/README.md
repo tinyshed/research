@@ -28,6 +28,7 @@ says.
 | [scaling.md](scaling.md)               | how an application grows past one machine and leaves: nodes, a home a file, writes, failures, a home that moves, one stream a file, the exit |
 | [docs.md](docs.md)                     | the documentation for the Rust release: the handbook, the guides, the reference, what each old page becomes                                  |
 | [walk.md](walk.md)                     | long work, 6 December: why bounds on work and pages that compute bred issues, the rule, one walk for every engine, its gates                 |
+| [walk-left.md](walk-left.md)           | what is left of the walk for 0.14.0, and where it stands                                                                                     |
 
 The plan was written on 9 October 2026 from the research rounds of 7–9
 October, an inventory of the Go API and tests, and the owner's decisions of
