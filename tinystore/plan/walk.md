@@ -721,6 +721,58 @@ Where the build and the spike left the book:
   rather than stand unused; a spike on metrics. The traits are tried on one
   storage, not the two the phase asked.
 
+**6 December, the first of phase 3**, tinystore's `1f97e590` and `1f04a948`:
+sources and folds as code, with records their first user.
+
+- `walk/fold.rs` holds `Source`, `Fold` and `run`: a source calls back with
+  each stretch, what its row keeps and a way to read its bytes; a fold
+  answers from the first or from the second, and joins. A snapshot ends at
+  its room of bytes or its time and the next goes on after the last stretch
+  taken; a snapshot's pieces are decoded once it ended; the room is
+  reserved of the store's memory, a stretch past it the store's to refuse;
+  a cancel stops it between snapshots; what it read is counted. No `Want`:
+  a block is one row's bytes, so a fold picks its columns as it decodes.
+- `records/rows.rs` is the source: a read's blocks, then its head rows,
+  sought after a place by their covering index. A row's count stands while
+  the range and its stream's keep hold the row whole, its segment has no
+  hole and no read met it damaged; any other row is read, a block its times
+  alone, by its own header.
+- **A count of a range alone** takes it (REC-24), and **an aggregate that
+  only counts**, a row a span of time (REC-25): one span must hold the row
+  whole. Anything a name, a level, a `where`, a text, `by`, `stats` or
+  `distinct` narrows or asks goes the old way.
+- On the store #123 came from, `count` and `aggregate` as programs call
+  them, the median of five after one, Windows 11, Ryzen 7 7700, rustc
+  1.99.0, `--release`, one run, the machine not idle:
+
+  | Call over 437,000 lines   | Before        | After   |
+  |---------------------------|--------------:|--------:|
+  | `count`                   | 670 to 707 ms | 0.5 ms  |
+  | `aggregate`, one row      | 726 ms        | 0.4 ms  |
+  | `aggregate` every hour    | 707 to 721 ms | 14.1 ms |
+  | `aggregate` every day     | not taken     | 1.5 ms  |
+  | `aggregate` by `level`    | 765 to 799 ms | 779 ms  |
+
+  An hour's edge cuts nearly every block of that stream, so by the hour it
+  reads nearly all of them, their times alone: fifty times less than
+  building their events.
+- **What a call costs is a test** for the first time: REC-24's holds a
+  count to no byte read of a range that holds its rows whole, at four
+  blocks and at sixteen, and to the same bytes of a range that cuts one,
+  whatever lies beside it; REC-25's counts the blocks an hour's edge cuts.
+  Each count and aggregate is held to the events a list gives over packed,
+  waiting and late rows, holes, a keep's edge, blocks of versions 2 to 5
+  and a damaged block; the tests proved by breaking the checks of holes and
+  of one span.
+- **A count over a damaged row** fails as a list does once a read has met
+  the damage; a row no read has met, whole inside the range, is counted
+  from its row and its damage is not found by the count. REC-24 says so.
+
+Left of phase 3: a count or an aggregate with a name or a level, which the
+names' and levels' columns answer; `by` a name, a level or a field, `stats`
+and `distinct`, `top`, `largest` and `sessions` on columns; head rows,
+which are parsed whole; the round in a container; the guides.
+
 ## Decided
 
 | Question                                                                              | Decided                                                                                           |
