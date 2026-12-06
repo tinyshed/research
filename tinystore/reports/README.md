@@ -344,3 +344,4 @@ Incremental publication; static measurements are complete, concurrent matrices a
 - [Pingmon's metrics.db, and records' search by trigrams](pingmon-storage-2026-10-27.md)
 - [A day of metrics by the hour, where its time went and what took it away](metrics-day-2026-11-24.md)
 - [What a day of metrics costs to take from the file](metrics-day-reads-2026-11-24.md)
+- [A count from its rows' own counts, tried on the walk's traits](walk-count-spike-2026-12-06.md)

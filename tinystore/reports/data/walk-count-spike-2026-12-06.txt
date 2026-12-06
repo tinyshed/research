@@ -1,0 +1,20 @@
+spike.exe <corpus> api
+   since   as it is    by walk    events    same  kept/read rows, bytes read, snapshots
+     30d   643.85ms     0.38ms    438010    true  859/1 16758 1
+     14d   641.59ms     0.31ms    438010    true  859/1 16758 1
+     13d   624.22ms     0.37ms    423037    true  836/3 46254 1
+      7d   194.51ms     0.19ms    123129    true  437/1 14898 1
+      3d    81.95ms     0.20ms     52264    true  337/2 34007 1
+      1d    24.76ms     0.17ms     13839    true  282/2 28860 1
+      6h     3.51ms     0.12ms      2454    true  266/1 14029 1
+      1h     0.04ms     0.04ms         0    true  0/0 0 1
+spike.exe <corpus> activity
+   since   as it is    by walk    events    same  kept/read rows, bytes read, snapshots
+     30d    81.93ms     0.63ms     36592    true  72/5 152311 1
+     14d    60.59ms     1.06ms     21183    true  49/10 276676 1
+     13d    55.48ms     0.97ms     20452    true  49/10 276676 1
+      7d    20.31ms     0.51ms      7317    true  32/6 138613 1
+      3d    11.85ms     0.43ms      3920    true  24/8 115915 1
+      1d     1.38ms     0.06ms       480    true  17/3 3096 1
+      6h     0.14ms     0.05ms        57    true  12/0 0 1
+      1h     0.04ms     0.04ms         0    true  0/0 0 1

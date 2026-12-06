@@ -637,8 +637,9 @@ to its migrations.
 What the rounds of phases 2 and 3 are expected to show, guesses from the
 measurements above and there to be refuted: #126's one group over 17 days
 within twice its split by a label, 0.36 s today; an aggregate over ten
-million samples within 1 MiB of the store's memory; #123's count over 14
-days under 10 ms and its aggregate by the hour under a fifth of today's.
+million samples within 1 MiB of the store's memory; #123's aggregate by the
+hour under a fifth of today's. Its count over 14 days, guessed at under
+10 ms, took 0.31 ms in the spike.
 
 ## Built
 
@@ -674,6 +675,51 @@ Left of phase 0: the bounds a private constant holds without a `Limit`,
 `MAX_AHEAD`, `MOST_COUNTED`, a page's 1000 keys and their like; the silent
 cuts given a word; the rule of a list's shape in `crates/protocol`; the
 fixes found on the way.
+
+**6 December, the first half of phase 1**, tinystore's `77eca621`: the walk
+at the root, and sql's `each` on it.
+
+- `crates/tinystore/src/walk/` holds what `sql/walk.rs` held that knows no
+  SQL: the parts waiting, two ahead of the program; a snapshot after
+  another, the next begun once the program has room; the program's end,
+  which waits or takes with a wake; the ends, a store closed under the walk
+  among them. What a walk reads is its `Reads`: a snapshot at a time, with
+  what it carries to the next. `sql/walk.rs` keeps the statement, its
+  columns and its key, and is the first `Reads`.
+- **A turn** is built: a reader whose snapshot ended with more to read goes
+  to the back of the pool's queue. Before, it read on on its thread, the
+  wire's own when the wire began the walk.
+- Nothing a program sees moved: sql's six tests of `each` pass as they
+  were, with the library's 2349 and Bun's 1917; the walk has six of its own
+  on a read of the test's, the turn's proved by breaking it.
+- Behind `sql` until a second engine reads by it.
+
+**6 December, the spike of phase 1**, [reported](../reports/walk-count-spike-2026-12-06.md)
+and thrown away: the traits of sources and folds written and tried on
+records, a count over the store #123 came from. A count over 14 days of
+438,010 lines took 0.31 ms against 642 ms, the same number, and the two
+counts agreed over sixteen ranges of two streams.
+
+Where the build and the spike left the book:
+
+- **Two layers.** sql is no source: its rows have nothing kept of them and
+  no bytes apart from its statement's steps. What it shares is the layer
+  built, `Reads`. [Sources and folds](#the-walk) stand on that layer and
+  are for storages of rows with facts, metrics' and records'. The table of
+  sources above is wrong about sql.
+- **A source calls back** with each stretch rather than return a list, and
+  a stretch carries a way to read its bytes that is called only where
+  `kept` gave no state: `scan(snapshot, from, want, each)` in place of
+  `stretches` and `read`.
+- **What a row keeps may be on another row**: a block's count stands only
+  where its segment has no hole. That is the source's to look up.
+- **A place needs equality in the walk and an order only in its source.**
+- **Not built of phase 1:** the half of the pool walks are held to; a
+  snapshot's time looked at a row, which is still looked at as a part
+  fills; the gates of cost, of what a fold holds and of a scan outside the
+  walk; the traits as code, which wait for metrics to be their first user
+  rather than stand unused; a spike on metrics. The traits are tried on one
+  storage, not the two the phase asked.
 
 ## Decided
 
