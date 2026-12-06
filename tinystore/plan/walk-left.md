@@ -22,21 +22,32 @@ ingest past a head, a hybrid search's pages.
 
 ## Where it stands
 
-TinyStore's `main` at `208396bd`. CI was green on all three platforms at
-`3227a881`; the runs on `f4a25b2f` and `208396bd` had not ended when this
-was written: look at them first.
+TinyStore's `main` at `9860278a`, the evening of 6 December. CI was red at
+`208396bd`, the walk's `Keeps` unused where records is built without
+metrics, which `f84a78ad` repaired; the run on `9860278a` had not ended when
+this was written: look at it first.
 
-| Commit     | What it did                                                                                                                                   |
-|------------|-----------------------------------------------------------------------------------------------------------------------------------------------|
-| `cd8c5595` | every bound declared in `limits.rs` with its kind; a test holds the list of those that leave                                                  |
-| `77eca621` | `walk/reads`: parts read ahead a snapshot after another; sql's `each` on it                                                                   |
-| `1f97e590` | `walk/fold`: sources and folds; records' count of a range from its rows' own counts                                                           |
-| `1f04a948` | records' aggregate that only counts, a row a span of time                                                                                     |
-| `1c83059c` | records' events built of the parts a call asks alone                                                                                          |
-| `07a3c68d` | records' count, top and aggregate from a block's columns, no event built                                                                      |
-| `3227a881` | a walk's room a quarter of the store's memory at most: a count on a store of less than 4 MiB failed                                           |
-| `f4a25b2f` | metrics' aggregate on the walk, with `limit` and without: any number of series and samples; a page is `limit` buckets                         |
-| `208396bd` | 256 MiB by default, `memory` in every SDK's open and in `store.Options`; an aggregate's answer held of it; a page goes to its samples by rows |
+| Commit     | What it did                                                                                                                                     |
+|------------|-------------------------------------------------------------------------------------------------------------------------------------------------|
+| `cd8c5595` | every bound declared in `limits.rs` with its kind; a test holds the list of those that leave                                                    |
+| `77eca621` | `walk/reads`: parts read ahead a snapshot after another; sql's `each` on it                                                                     |
+| `1f97e590` | `walk/fold`: sources and folds; records' count of a range from its rows' own counts                                                             |
+| `1f04a948` | records' aggregate that only counts, a row a span of time                                                                                       |
+| `1c83059c` | records' events built of the parts a call asks alone                                                                                            |
+| `07a3c68d` | records' count, top and aggregate from a block's columns, no event built                                                                        |
+| `3227a881` | a walk's room a quarter of the store's memory at most: a count on a store of less than 4 MiB failed                                             |
+| `f4a25b2f` | metrics' aggregate on the walk, with `limit` and without: any number of series and samples; a page is `limit` buckets                           |
+| `208396bd` | 256 MiB by default, `memory` in every SDK's open and in `store.Options`; an aggregate's answer held of it; a page goes to its samples by rows   |
+| `5677105a` | #124: a history of one series past its head in one ingest, the series packed in the call's own write (MET-36), by a session in the cloud        |
+| `59c1c198` | records' aggregate, top and sessions of any size, held of the store's memory; `AGGREGATE_ROWS`, `COUNT_BYTES`, `SESSIONS`, `SESSION_BYTES` gone |
+| `d7cd9151` | the payloads of the series a walk reads ahead copied in one statement; a walk's cost counts those statements                                    |
+| `9860278a` | a command-line test that failed for an hour of every day, after midnight in Kolkata, reads an event's time after its date                       |
+
+The branch `release-0.14.0-page` of TinyStore holds a page of 0.14.0 with
+its charts, written by the session in the cloud as though the release were
+out with what stands now. It is not on `main`, which would tell the site
+and the README that 0.14 is published: the owner's decision above holds, and
+the page is rewritten when the rest is built.
 
 What was measured, each on the store its issue came from, Windows 11, Ryzen 7
 7700, rustc 1.99.0, `--release`, the core called from Rust, one run each in
@@ -54,10 +65,18 @@ session elsewhere cannot repeat these, and says so rather than guess.
 | `aggregate` by `level`                                         |            790 ms |  76 ms |
 | `aggregate` by `path`, 6612 values                             |            870 ms | 200 ms |
 
-No round has been written for any of it: the numbers stand in the book's
-Built notes and here, with their environment and without a harness kept in
-this repository. The harness is `.scratch/slowbench` of the owner's
-checkout, untracked.
+The round is [walk-2026-12-06](../reports/walk-2026-12-06.md), on a store
+[walk-bench](../walk-bench/) writes, in a Linux container and on Windows:
+a count of 438,000 lines 409 → 0.13 ms, one group of 1,424 counters over 17
+days 10.1 s → 0.18 s, and the reads 0.13.1 refused. The table above is of
+the private stores, taken again that evening against `v0.13.1` with the
+same answers on both builds; its harness is `.scratch/slowbench` of the
+owner's checkout, untracked.
+
+**Open from the round**: a day's chart of 576 series, one call on both
+builds, is 5 % slower than 0.13.1 in the container and 14 % on Windows, and
+no measurement says where. Split the walk's parts with timers before the
+release, as the round of 24 November split a series' read.
 
 ## Left, in the order to do it
 
@@ -93,20 +112,17 @@ and `snapshot/windows.rs` for compare, with `chosen.rs`).
 
 ### 2. #124: an ingest past a head
 
-Phase 4 of the book. `Host::every` gains what a piece of upkeep left
-(`behind`, `more`); a metrics ingest that finds a head full wakes packing
-and waits for it with the store's patience; `tinystore_upkeep_behind` and
-`tinystore status` show the backlog. The owner's open call is in the book:
-wait between pieces, or pack inside the write.
+Built at `5677105a` as the book's second choice, packing inside the write.
+Left of phase 4: `Host::every` saying what a piece of upkeep left (`behind`,
+`more`), `tinystore_upkeep_behind`, and the backlog in `tinystore status`.
 
 ### 3. Records: the rest of phase 3
 
 `largest` and `sessions` still build events; head rows are parsed whole; a
 block's rows are not yet a joined state (by `level` 170 ns an event, most of
 it the call's own map); `count` of `min_level` warn takes 10.8 ms where the
-narrowed walker took 6.3. `AGGREGATE_ROWS`, `SESSIONS`, `COUNT_BYTES`,
-`SESSION_BYTES` and `FILTER_ROWS` leave as metrics' did: answers whole
-within the store's memory.
+narrowed walker took 6.3. The four bounds left at `59c1c198`; `FILTER_ROWS`
+is still to leave.
 
 ### 4. The other engines, from the audit
 
@@ -156,8 +172,8 @@ then the newcomer check, as `api-change` has it.
 - The release page `docs/releases/v0.14.0.md`: the `!` changes first. The
   fix of `3227a881` repairs what `1f97e590` broke the same day and no
   release held: its line stays out of the notes.
-- Answers on #123 to #126, each with what its author can now write and the
-  numbers above. Nobody asked for them yet, and none is posted.
+- #123 to #126 are answered and closed on 6 December, each with the round's
+  numbers, as built and to ship in 0.14.0.
 - The two notes at the end of #126: Python's `where={"category": "a,b"}`
   finds nothing and says nothing; `explain` without `limit` is answered by
   step 1.
