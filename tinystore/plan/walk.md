@@ -640,6 +640,41 @@ within twice its split by a label, 0.36 s today; an aggregate over ten
 million samples within 1 MiB of the store's memory; #123's count over 14
 days under 10 ms and its aggregate by the hour under a fifth of today's.
 
+## Built
+
+**6 December, the first of phase 0**, tinystore's `cd8c5595`: every bound
+declared in `limits.rs` with its kind, and none made elsewhere.
+
+- `Limit` keeps `name` and `bound` public and gains a private kind, so a
+  `Limit { .. }` outside `limits.rs` no longer compiles; `at` gives a
+  declared bound the number an option set or a connection agreed. The 36
+  places in 25 files that built one by hand use it. No error changed a
+  word, a name or a number.
+- The 22 bounds an engine held privately are declared there, the head's
+  16,384 samples of #124 among them, in a list of their own beside the 39
+  every SDK exports. They are not in `testdata/wire/limits.json` yet: that
+  is an `api-change` of four SDKs, left for its own commit.
+- The kinds are eight, not the book's three, since the bounds the book
+  removes are still there: item, format, option, alive, time, and the three
+  that only leave, memory, answer and work. The book's three are what is
+  left once phases 2 to 5 land; alive and time, a lock's waiters and a
+  transaction's five seconds, are two the book had not named and keeps.
+- A test holds the list of the twelve bounds of the leaving kinds and fails
+  on a thirteenth: `series`, `bytes read`, `samples decoded`, `answer`,
+  `aggregate rows`, `sessions`, `count bytes`, `session bytes`, `filter
+  rows`, `bytes of a call's rows`, `mirror rows`, `file bytes on a copy`.
+  Proved by making the head's samples a bound on work for a moment.
+- Checked on Windows 11: `just quick`, 2343 of the library's tests and 1917
+  of Bun's; clippy with each of thirty of CI's feature sets alone. Three
+  sets CI does not run, `replication` alone, `sql,wire` and
+  `blobs,replication`, fail clippy in files this did not touch, as they did
+  before.
+
+Left of phase 0: the bounds a private constant holds without a `Limit`,
+`MAX_AHEAD`, `MOST_COUNTED`, a page's 1000 keys and their like; the silent
+cuts given a word; the rule of a list's shape in `crates/protocol`; the
+fixes found on the way.
+
 ## Decided
 
 | Question                                                                              | Decided                                                                                           |
