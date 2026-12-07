@@ -272,6 +272,24 @@ fn read_counters(store: &Store, end: u64, passes: usize) -> Result<(), Failed> {
         walked(&metrics.query().name("bytes_down_total").from(at(end - 3600)).to(at(end)).filter("node", "node0").by(&["category"]))
     });
     timed("counters: 17 days of one node, limit 1000", passes, &|| walked(&node(DAYS).limit(1000)));
+    // the samples themselves, the newest of each series and a comparison: 0.13 held each to a thousand series
+    // and a million samples a call
+    let raw = |days: u64| metrics.query().name("bytes_down_total").from(at(end - days * 86_400)).to(at(end));
+    let samples = |query: &Query| -> Result<Read, tinystore::Error> {
+        let page = query.clone().read()?;
+        let count: usize = page.series.iter().map(|series| series.samples().len()).sum();
+        Ok(Read { pages: 1, answer: format!("{} series, {count} samples", page.series.len()) })
+    };
+    timed("samples: a day of one node", passes, &|| samples(&raw(1).filter("node", "node0")));
+    timed("samples: 17 days of one node", passes, &|| samples(&raw(DAYS).filter("node", "node0")));
+    timed("samples: the newest of every series", passes, &|| {
+        Ok(Read { pages: 1, answer: format!("{} series", raw(1).latest()?.len()) })
+    });
+    timed("samples: the last hour against a week of them", passes, &|| {
+        let named = metrics.query().name("bytes_down_total");
+        let compared = named.compare(Op::Increase, hour).against(Duration::from_secs(7 * 86_400)).run()?;
+        Ok(Read { pages: 1, answer: format!("{:?} against {:?}, {} windows", compared.value, compared.usual, compared.windows) })
+    });
     Ok(())
 }
 

@@ -346,3 +346,4 @@ Incremental publication; static measurements are complete, concurrent matrices a
 - [What a day of metrics costs to take from the file](metrics-day-reads-2026-11-24.md)
 - [A count from its rows' own counts, tried on the walk's traits](walk-count-spike-2026-12-06.md)
 - [What the walk changed, on a store anyone can write](walk-2026-12-06.md)
+- [The walk under every metrics read, and the day's chart again](walk-2026-12-07.md)

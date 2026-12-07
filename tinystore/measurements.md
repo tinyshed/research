@@ -1122,3 +1122,12 @@ aggregate by the hour 474.66; 453.16 → 8.61; 8.78, by path 552.76; 556.63 →
 pages of 1000 buckets, 10,148.81; 10,114.98 ms in 343 pages → 174.05; 178.75
 in one. A day of 576 series by the hour, one call on both, 8.1 → 8.6 ms, and
 10.1 → 11.6 on Windows: slower, and where is not found.
+
+[The round after it](reports/walk-2026-12-07.md), `f02d20cc`, found where:
+the rows of the series read in the order of the groups, a seek each, and the
+payloads copied 64 KiB a statement. With the rows read ahead in the order of
+their ids and the payloads a mebibyte a statement, the day's chart is 8.47
+ms on both builds in the container and 10.22 → 10.73 on Windows. A `read`,
+a `latest` and a comparison walk too: the 2,820,096 samples of 576 series
+over 17 days, which 0.13.1 refused, are read in 61.10; 65.59 ms in the
+container, and the newest sample of 1,424 series in 7.33; 7.13.

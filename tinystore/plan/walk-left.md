@@ -6,6 +6,60 @@ this page, the book and TinyStore's `main`, and nothing else of that day.
 The book says why; this page says where the work stands and what to do
 next. TinyStore's skill `slow-read` has what each step taught.
 
+## Where it stands on 7 December, after the night
+
+Read this section first: the ones under it are the state of the evening of
+6 December, kept as they were.
+
+The owner, before he slept, asked for the four things below to be finished,
+the release page joined and merged, and the Release workflow dispatched for
+his approval in the morning. TinyStore's `main` holds all four, through
+`f02d20cc`:
+
+| Commit     | What it did                                                                                                                                                 |
+|------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `fc94db0e` | the cloud's branch `records-percentiles` as code: #122's percentiles (REC-28), `filter rows`, `bytes of a call's rows`, `file bytes on a copy` gone        |
+| `b79da440` | search holds the list a `where`'s statement's rows are found by of the store's memory                                                                       |
+| `7d7d542d` | sql's `list` gives every row once by an order rows share (SQL-27), in the core and the three SDKs; no `next` once no row follows                            |
+| `f45575d7` | a commit past the 1 GiB a log's entry holds is written as a gap (REPL-14)                                                                                   |
+| `935fb1b9` | metrics `read`, `latest`, `compare` and `explain` on the walk; the one-snapshot path, its oracle and `Budget`'s bounds deleted; `QUERY_*` gone everywhere   |
+| `928148cc` | an aggregate waits for the store's memory before it finds its series, as the path it replaced had                                                           |
+| `0839ad7e` | #121: a bucket's core compiled once behind its typed face, 110 KiB a type down to 39                                                                        |
+| `ae142b06` | #120: `events count`, `events sessions`, a counter's `increase` where `aggregate` has no `--op`, and its note on `read` (CLI-10)                           |
+| `f02d20cc` | #111's scrape: `tinystore metrics <dir> scrape --listen`, `GET /metrics` beside whoever holds the store (CLI-11); the issue stays open for its page        |
+
+`limits.rs`' list of bounds that leave holds `mirror rows` alone. Issues
+#120, #121 and #122 are closed as built for 0.14.0.
+
+What the night taught is in TinyStore's skill `slow-read`: a walk's order is
+not the file's, and the old path timed beside the new in one build. The
+day's chart of 576 series, 5 to 14 % slower on the first walk, was the rows
+read in the order of the groups, a seek each, and the payloads copied 64 KiB
+a statement: rows are now read ahead in the order of their ids and payloads
+a mebibyte a statement, and a series' labels are shared, not cloned. The
+round of 7 December has what it costs now.
+
+### Left after 0.14.0
+
+None of these is in the release:
+
+- Records, the rest of phase 3: `largest` and `sessions` still build events;
+  head rows are parsed whole; a block's rows are not a joined state.
+- #124's remainder: `Host::every` saying what a piece of upkeep left, and
+  the backlog in `tinystore status`.
+- The other engines, from the audit: kv's page of 1000 keys reserves
+  nothing; jobs' list by state filters after it fetches; search cuts 32
+  words and 64 prefixed words without a word, a term filter's documents are
+  held unreserved, and hybrid pages past a hundred hits reorder; a blobs
+  write that must evict past 10,000 files fails by a bound `limits.rs` does
+  not hold; the private `MOST_*` constants; `mirror rows`.
+- A walk's stretch is a whole series, so one enormous series is held at
+  once; a comparison walks its series once a window, and one pass with a
+  state a window would read each series' rows once.
+- The gates of section 5 and the SDKs' downloads of section 6, below.
+- #111's page, and #109, #107, #106, #105, #104, #102.
+- Python's `where={"category": "a,b"}`, the note at the end of #126.
+
 ## Decided by the owner
 
 | When, 6 December | What                                                                                                                         |

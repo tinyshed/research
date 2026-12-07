@@ -36,7 +36,8 @@ is not run 15 times.
 | Command  | What it does                                                                    |
 |----------|---------------------------------------------------------------------------------|
 | `write`  | writes the lines and the counters, and packs both                               |
-| `read`   | counts and aggregates of the lines; a counter's increase by the hour, in pages  |
+| `read`   | counts and aggregates of the lines; a counter's increase by the hour, in pages; |
+|          | the counters' samples, their newest and a comparison                            |
 | `ingest` | one series' 90,000 samples in a call, and six series' 98,000, a new store a run |
 
 `.cargo/config.toml` carries SQLite's flags, which TinyStore's workspace
