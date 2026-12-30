@@ -130,3 +130,8 @@ so, never by editing the number it replaces.
   on 718 clean schemas the key model at 0.757 is above a character network of 2.4 MB (0.595) and a fine-tuned encoder
   of 190 MB (0.727), above three local language models of 1.9 to 6.6 GB (0.061 to 0.658) and level with Gemma 4 12B at
   8.0 GB (0.751, +0.006 [−0.021, +0.036]); read with a target's column forgiven, GPT-6 Luna is 0.841 and not 0.766.
+- [People read what the judge read](keys-people-2026-11-28.md), round 2a:
+  three people answered the judge's question blind on 220 of its pairs; the key model's precision with their answers
+  is 0.92 to 0.97 on plain A and 0.92 to 0.93 on style 3, against the judge's 0.96 to 0.97 and 0.92 to 0.93 on the same
+  pairs; two of the three agree with the judge on 95 % of pairs, the third on 83 %. On 29 November a fourth reader,
+  outside the work, read all 220: 0.964 and 0.921 against the judge's 0.966 and 0.927, agreement 88 %.
